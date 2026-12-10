@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "LoginPage",
+  "type": "tool",
+  "description": "登入頁（E-SYS-01）：帳號、密碼與登入按鈕；驗證在領域服務。",
+  "root": {
+    "type": "group",
+    "id": "login",
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      { "type": "component", "id": "login-title", "component": "Heading", "options": { "text": "課務系統｜選課", "level": 2 } },
+      { "type": "component", "id": "login-hint", "component": "Alert", "options": { "variant": "info", "message": "示範環境：請以系統提供的示範帳號登入。登入後可在左側目錄切換學生、教師、教務處與訪客的功能。" } },
+      {
+        "type": "component", "id": "login-username", "component": "TextInput",
+        "options": { "label": "帳號", "placeholder": "請輸入帳號", "required": true, "maxLength": 50, "autocomplete": "username" },
+        "events": { "onChange": "login.username-change" }
+      },
+      {
+        "type": "component", "id": "login-password", "component": "TextInput",
+        "options": { "type": "password", "label": "密碼", "placeholder": "請輸入密碼", "required": true, "maxLength": 50, "autocomplete": "current-password" },
+        "events": { "onChange": "login.password-change" }
+      },
+      { "type": "component", "id": "login-error", "component": "Alert", "options": { "variant": "danger", "message": "" }, "bindings": { "message": "message" } },
+      {
+        "type": "component", "id": "login-submit", "component": "BasicButton",
+        "options": { "type": "confirm", "customLabel": "登入", "showIcon": false, "fullWidth": true },
+        "events": { "onClick": "login.submit" }
+      }
+    ]
+  }
+}

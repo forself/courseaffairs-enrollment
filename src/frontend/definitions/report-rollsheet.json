@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "ReportRollsheetPage",
+  "type": "tool",
+  "description": "點名單報表本體（E-ATT-01 系統產生上課場次、點名單）：點名表。欄位為「序號、學號、姓名、班級」＋目前場次範圍的每個上課場次＋「備註」，欄位隨場次範圍變動，因此 columns 與 data 都以 state 綁定。",
+  "root": {
+    "type": "group",
+    "id": "rollsheet-body",
+    "class_names": ["report-body", "report-rollsheet"],
+    "layout": { "mode": "stack", "gap": "xs" },
+    "children": [
+      {
+        "type": "component",
+        "id": "rollsheet-table",
+        "component": "DataTable",
+        "options": {
+          "columns": [],
+          "data": [],
+          "pagination": false,
+          "selectableRows": "none",
+          "search": false,
+          "emptyText": "尚無修課學生"
+        },
+        "bindings": { "columns": "sheet.columns", "data": "sheet.data" }
+      },
+      { "type": "component", "id": "rollsheet-footnote", "component": "Text", "options": { "text": "", "variant": "caption", "tag": "p" }, "bindings": { "text": "footnote" } }
+    ]
+  }
+}

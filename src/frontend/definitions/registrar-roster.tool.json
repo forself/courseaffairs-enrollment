@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "RegistrarRosterPage",
+  "type": "tool",
+  "description": "教務處｜選課統計的「修課名單」對話框：開課摘要＋名單（純資料欄）。",
+  "root": {
+    "type": "group",
+    "id": "roster-root",
+    "class_names": ["registrar-roster"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "component",
+        "id": "roster-offering",
+        "component": "DescriptionList",
+        "options": { "items": [] },
+        "bindings": { "items": "offeringItems" }
+      },
+      {
+        "type": "component",
+        "id": "roster-table",
+        "component": "DataTable",
+        "options": {
+          "columns": [
+            { "key": "seq", "title": "序號", "width": "60px" },
+            { "key": "studentId", "title": "學號", "width": "110px" },
+            { "key": "studentName", "title": "姓名" },
+            { "key": "classText", "title": "班級" },
+            { "key": "methodText", "title": "選課方式" },
+            { "key": "statusText", "title": "狀態" },
+            { "key": "changedAtText", "title": "異動時間", "width": "150px" }
+          ],
+          "data": [],
+          "pageSize": 10,
+          "rowsPerPageOptions": [10, 20, 50],
+          "selectableRows": "none",
+          "search": false,
+          "emptyText": "目前沒有學生選修這門課"
+        },
+        "bindings": { "title": "rosterTitle", "data": "rows" }
+      }
+    ]
+  }
+}

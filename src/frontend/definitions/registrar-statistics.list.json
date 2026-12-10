@@ -1,0 +1,44 @@
+{
+  "page": {
+    "pageName": "選課統計",
+    "entity": "enrollmentStatistics",
+    "view": "adminList"
+  },
+  "searchFields": [
+    { "name": "keyword", "label": "關鍵字", "type": "text", "placeholder": "課程名稱、選課代碼或授課教師", "formRow": 1, "formCol": 4 },
+    { "name": "deptId", "label": "開課單位", "type": "select", "formRow": 1, "formCol": 3, "options": [] },
+    {
+      "name": "status", "label": "狀態", "type": "select", "formRow": 1, "formCol": 3,
+      "options": [
+        { "value": "額滿", "label": "額滿" },
+        { "value": "未達開課人數", "label": "未達開課人數" },
+        { "value": "正常", "label": "正常" }
+      ]
+    }
+  ],
+  "columns": [
+    { "key": "code", "title": "選課代碼", "width": "90px" },
+    { "key": "courseName", "title": "課程名稱" },
+    { "key": "deptName", "title": "開課單位" },
+    { "key": "instructorName", "title": "授課教師" },
+    { "key": "capacity", "title": "人數上限", "width": "90px" },
+    { "key": "minEnroll", "title": "人數下限", "width": "90px" },
+    { "key": "enrolled", "title": "已選人數", "width": "90px" },
+    { "key": "waitlisted", "title": "候補人數", "width": "90px" },
+    { "key": "pendingOverrides", "title": "審核中加簽", "width": "100px" },
+    { "key": "statusText", "title": "狀態", "format": "badge", "width": "130px" },
+    { "key": "id", "title": "開課序號", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "各開課選課統計（共 {count} 筆）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "110px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "沒有符合條件的開課" }
+  },
+  "actions": [
+    { "id": "roster", "label": "修課名單", "placement": "row", "order": 1 }
+  ]
+}

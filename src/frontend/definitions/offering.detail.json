@@ -1,0 +1,33 @@
+{
+  "page": {
+    "pageName": "開課資料與課程大綱",
+    "entity": "offering",
+    "view": "detail"
+  },
+  "fields": [
+    { "fieldName": "courseName", "label": "課程名稱", "fieldType": "text", "formRow": 1, "formCol": 6 },
+    { "fieldName": "courseNameEn", "label": "英文名稱", "fieldType": "text", "formRow": 1, "formCol": 6 },
+    { "fieldName": "code", "label": "選課代碼", "fieldType": "text", "formRow": 2, "formCol": 3 },
+    { "fieldName": "courseCode", "label": "科目代碼", "fieldType": "text", "formRow": 2, "formCol": 3 },
+    { "fieldName": "courseType", "label": "必選修別", "fieldType": "text", "formRow": 2, "formCol": 3 },
+    { "fieldName": "credits", "label": "學分", "fieldType": "text", "formRow": 2, "formCol": 3 },
+    { "fieldName": "deptName", "label": "開課單位", "fieldType": "text", "formRow": 3, "formCol": 3 },
+    { "fieldName": "instructorName", "label": "授課教師", "fieldType": "text", "formRow": 3, "formCol": 3 },
+    { "fieldName": "timeText", "label": "上課時間", "fieldType": "text", "formRow": 3, "formCol": 3 },
+    { "fieldName": "roomName", "label": "教室", "fieldType": "text", "formRow": 3, "formCol": 3 },
+    { "fieldName": "accessibleText", "label": "無障礙教室", "fieldType": "text", "formRow": 4, "formCol": 3 },
+    { "fieldName": "language", "label": "授課語言", "fieldType": "text", "formRow": 4, "formCol": 3 },
+    { "fieldName": "division", "label": "部別", "fieldType": "text", "formRow": 4, "formCol": 3 },
+    { "fieldName": "hoursPerWeek", "label": "每週時數", "fieldType": "text", "formRow": 4, "formCol": 3 },
+    { "fieldName": "quotaText", "label": "已選/上限", "fieldType": "text", "formRow": 5, "formCol": 3 },
+    { "fieldName": "minEnroll", "label": "開課人數下限", "fieldType": "text", "formRow": 5, "formCol": 3 },
+    { "fieldName": "waitlisted", "label": "候補人數", "fieldType": "text", "formRow": 5, "formCol": 3 },
+    { "fieldName": "classText", "label": "開課班級", "fieldType": "text", "formRow": 5, "formCol": 3 },
+    { "fieldName": "restrictionText", "label": "限修條件", "fieldType": "text", "formRow": 6, "formCol": 6 },
+    { "fieldName": "prerequisiteText", "label": "先修課程", "fieldType": "text", "formRow": 6, "formCol": 6 },
+    { "fieldName": "objective", "label": "教學目標", "fieldType": "textarea", "formRow": 7, "formCol": 12 },
+    { "fieldName": "weekly", "label": "每週進度", "fieldType": "textarea", "formRow": 8, "formCol": 12 },
+    { "fieldName": "grading", "label": "評分方式", "fieldType": "textarea", "formRow": 9, "formCol": 12 },
+    { "fieldName": "textbooks", "label": "教科書與參考書目", "fieldType": "textarea", "formRow": 10, "formCol": 12 }
+  ]
+}

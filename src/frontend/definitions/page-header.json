@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "PageHeaderPage",
+  "type": "tool",
+  "description": "各功能頁共用的頁首：標題與一行說明。",
+  "root": {
+    "type": "group",
+    "id": "page-header",
+    "class_names": ["page-title"],
+    "layout": { "mode": "stack", "gap": "xs" },
+    "children": [
+      { "type": "component", "id": "page-heading", "component": "Heading", "options": { "text": "", "level": 2 }, "bindings": { "text": "title" } },
+      { "type": "component", "id": "page-description", "component": "Text", "options": { "text": "", "variant": "muted", "tag": "p" }, "bindings": { "text": "description" } }
+    ]
+  }
+}

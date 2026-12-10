@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "InstructorReviewDetailPage",
+  "type": "tool",
+  "description": "審核對話框上半：申請內容（加簽與停修的欄位由頁面程式依申請類別組出 items）與整個審核歷程。",
+  "root": {
+    "type": "group",
+    "id": "review-detail",
+    "class_names": ["instructor-review-detail"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "group",
+        "id": "review-request",
+        "as": "section",
+        "aria_label": "申請內容",
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "review-request-heading", "component": "Heading", "options": { "text": "申請內容", "level": 4 } },
+          { "type": "component", "id": "review-request-items", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "items" } }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "review-history",
+        "as": "section",
+        "aria_label": "審核歷程",
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "review-history-heading", "component": "Heading", "options": { "text": "審核歷程", "level": 4 } },
+          { "type": "component", "id": "review-history-steps", "component": "ApprovalTimeline", "options": { "steps": [], "compact": true, "ariaLabel": "審核歷程", "emptyText": "尚無審核歷程" }, "bindings": { "steps": "steps" } }
+        ]
+      },
+      { "type": "component", "id": "review-form-heading", "component": "Heading", "options": { "text": "我的審核", "level": 4 }, "bindings": { "text": "formHeading" } }
+    ]
+  }
+}

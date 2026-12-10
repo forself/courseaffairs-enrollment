@@ -1,0 +1,19 @@
+{
+  "page": {
+    "pageName": "申請加簽",
+    "entity": "enrollmentOverride",
+    "view": "form"
+  },
+  "fields": [
+    { "fieldName": "courseName", "label": "課程", "fieldType": "text", "isReadonly": true, "formRow": 1, "formCol": 8 },
+    { "fieldName": "code", "label": "選課代碼", "fieldType": "text", "isReadonly": true, "formRow": 1, "formCol": 4 },
+    { "fieldName": "instructorName", "label": "授課教師", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 4 },
+    { "fieldName": "timeText", "label": "上課時間", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 4 },
+    { "fieldName": "quotaText", "label": "已選/上限", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 4 },
+    { "fieldName": "restrictionText", "label": "限修條件", "fieldType": "text", "isReadonly": true, "formRow": 3, "formCol": 12 },
+    {
+      "fieldName": "reason", "label": "加簽理由", "fieldType": "textarea", "isRequired": true,
+      "formRow": 4, "formCol": 12, "validation": { "maxLength": 200 }
+    }
+  ]
+}

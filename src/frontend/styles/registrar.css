@@ -1,0 +1,32 @@
+/* registrar 區塊的版面樣式 — 只用 var(--cl-*) token,不重新實作控制項。 */
+
+/* 選課階段、選課統計:工具頁定義內以 group 的 class_names 套用的卡片外框 */
+.registrar-card {
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    padding: 16px 20px;
+}
+.registrar-card h3 { margin: 0; }
+.registrar-card p { margin: 0; }
+
+/* 切換階段的按鈕列:窄畫面時換行 */
+.registrar-phase__buttons { flex-wrap: wrap; }
+
+/* 摘要數字下方的註記 */
+.registrar-statistics p { margin: 0; }
+
+/* 窄畫面:統計卡改為兩欄,避免數字被擠壓 */
+@media (max-width: 960px) {
+    .registrar-phase .cl-statgrid,
+    .registrar-statistics .cl-statgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* 修課名單對話框:開課摘要與名單之間留白 */
+.registrar-roster .cl-desclist {
+    padding: 12px 16px;
+    background: var(--cl-bg-secondary);
+    border-radius: var(--cl-radius-md);
+}

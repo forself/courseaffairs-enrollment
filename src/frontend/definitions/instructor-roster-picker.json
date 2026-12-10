@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "InstructorRosterPickerPage",
+  "type": "tool",
+  "description": "修課名單的選擇區：選擇自己授課的開課，旁邊顯示該開課的上課時間、教室、已選/上限與候補人數。",
+  "root": {
+    "type": "group",
+    "id": "roster-picker",
+    "class_names": ["instructor-roster-picker"],
+    "layout": { "mode": "row", "gap": "lg", "align": "start" },
+    "children": [
+      {
+        "type": "group",
+        "id": "roster-picker-select",
+        "class_names": ["instructor-roster-picker__select"],
+        "layout": { "mode": "stack", "gap": "xs" },
+        "children": [
+          { "type": "component", "id": "roster-offering-label", "component": "Text", "options": { "text": "授課開課", "variant": "label" } },
+          {
+            "type": "component", "id": "roster-offering", "component": "Dropdown",
+            "options": { "variant": "basic", "placeholder": "請選擇開課", "width": "100%", "clearable": false },
+            "bindings": { "items": "offeringItems", "value": "offeringId" },
+            "events": { "onChange": "roster.offering-change" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "roster-picker-info",
+        "class_names": ["instructor-roster-picker__info"],
+        "children": [
+          { "type": "component", "id": "roster-offering-info", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "offeringInfo" } }
+        ]
+      }
+    ]
+  }
+}

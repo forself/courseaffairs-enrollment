@@ -1,0 +1,20 @@
+{
+  "page": {
+    "pageName": "申請停修",
+    "entity": "withdrawalRequest",
+    "view": "form"
+  },
+  "fields": [
+    { "fieldName": "courseName", "label": "課程", "fieldType": "text", "isReadonly": true, "formRow": 1, "formCol": 8 },
+    { "fieldName": "code", "label": "選課代碼", "fieldType": "text", "isReadonly": true, "formRow": 1, "formCol": 4 },
+    { "fieldName": "instructorName", "label": "授課教師", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 6 },
+    { "fieldName": "credits", "label": "學分", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 2 },
+    { "fieldName": "creditTotal", "label": "目前學分小計", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 2 },
+    { "fieldName": "creditAfter", "label": "停修後學分小計", "fieldType": "text", "isReadonly": true, "formRow": 2, "formCol": 2 },
+    {
+      "fieldName": "reason", "label": "停修理由", "fieldType": "textarea", "isRequired": true,
+      "placeholder": "請說明申請停修的原因（上限 200 字）",
+      "formRow": 3, "formCol": 12, "validation": { "maxLength": 200 }
+    }
+  ]
+}

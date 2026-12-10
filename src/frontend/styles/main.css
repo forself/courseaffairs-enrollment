@@ -1,0 +1,102 @@
+/* proj20261210-app 應用層樣式 — 一律用 var(--cl-*) token,不硬編色碼(稽核規則同上游)。
+   theme.css 已於 index.html 引入;此檔只放應用版面,不重新實作任何控制項。 */
+html, body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--cl-font-family-cjk), var(--cl-font-family);
+    background: var(--cl-bg-secondary);
+    color: var(--cl-text);
+}
+
+/* ── 工具頁(JSON type:tool)的版面類別:生成器只加類別,版面由應用層提供 ── */
+.dynamic-tool--stack { display: flex; flex-direction: column; }
+.dynamic-tool--row { display: flex; flex-direction: row; flex-wrap: wrap; }
+.dynamic-tool--grid { display: grid; }
+.dynamic-tool--columns-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.dynamic-tool--columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dynamic-tool--columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dynamic-tool--columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dynamic-tool--columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dynamic-tool--gap-none { gap: 0; }
+.dynamic-tool--gap-xs { gap: 4px; }
+.dynamic-tool--gap-sm { gap: 8px; }
+.dynamic-tool--gap-md { gap: 16px; }
+.dynamic-tool--gap-lg { gap: 24px; }
+.dynamic-tool--gap-xl { gap: 32px; }
+.dynamic-tool--align-start { align-items: flex-start; }
+.dynamic-tool--align-center { align-items: center; }
+.dynamic-tool--align-end { align-items: flex-end; }
+.dynamic-tool--align-stretch { align-items: stretch; }
+
+/* ── 外殼 ── */
+.app-shell { min-height: 100vh; }
+.app-header {
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--cl-bg);
+    border-bottom: 1px solid var(--cl-border);
+}
+.app-header h1 { margin: 0; font-size: var(--cl-font-size-2xl); }
+.app-header__tools { justify-content: flex-end; }
+.app-body { flex: 1 1 auto; flex-wrap: nowrap; min-height: 0; }
+.app-nav {
+    flex: 0 0 auto;
+    background: var(--cl-bg);
+    border-right: 1px solid var(--cl-border);
+}
+.app-nav .side-menu { min-height: calc(100vh - 80px); }
+/* 角色分組標題(以停用項目呈現):維持可讀,不呈現為可點選 */
+.app-nav .side-menu-link.disabled {
+    opacity: 1;
+    cursor: default;
+    font-weight: 700;
+    color: var(--cl-text-secondary);
+    border-top: 1px solid var(--cl-border-light);
+}
+.app-content {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* 未登入:只顯示內容區的登入頁 */
+.app--anonymous .app-header,
+.app--anonymous .app-nav { display: none; }
+.app--anonymous .app-content { display: flex; justify-content: center; padding-top: 12vh; }
+
+/* ── 頁面 ── */
+.page-section { margin-bottom: 20px; }
+.page-section--card {
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    padding: 16px 20px;
+}
+.page-title h2 { margin: 0 0 4px; }
+.login-card {
+    width: min(420px, 92vw);
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    box-shadow: var(--cl-shadow-md);
+    padding: 28px 28px 20px;
+}
+.modal-definition { min-width: min(640px, 84vw); }
+.dynamic-list__row-actions { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+
+/* ── 列印:只留報表區 ── */
+@media print {
+    .app-header, .app-nav, .no-print { display: none !important; }
+    .app-content { padding: 0; }
+    html, body { background: var(--cl-bg); }
+}
+
+/* 登入頁:錯誤提示框沒有訊息時不佔位 */
+.login-card:not(.login-card--error) [id$="-login-error"] { display: none; }
+
+/* 列表:窄畫面改水平捲動,不把欄位擠成直排 */
+.dynamic-list__table { overflow-x: auto; }
+.dynamic-list__table table { min-width: 980px; }
+.dynamic-list__table th, .dynamic-list__table td { white-space: nowrap; }
+.dynamic-list__table td { white-space: normal; }

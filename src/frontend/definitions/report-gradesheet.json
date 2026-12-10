@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "ReportGradesheetPage",
+  "type": "tool",
+  "description": "課程成績單報表本體：統計（平均、及格人數、不及格人數、未送出人數）＋成績表。",
+  "root": {
+    "type": "group",
+    "id": "gradesheet-body",
+    "class_names": ["report-body", "report-gradesheet"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "group",
+        "id": "gradesheet-stats-box",
+        "class_names": ["report-stats"],
+        "children": [
+          { "type": "component", "id": "gradesheet-stats", "component": "StatGrid", "options": { "columns": 4, "stats": [] }, "bindings": { "stats": "stats" } }
+        ]
+      },
+      {
+        "type": "component",
+        "id": "gradesheet-table",
+        "component": "DataTable",
+        "options": {
+          "columns": [
+            { "key": "seq", "title": "序號", "width": "8%", "sortable": false },
+            { "key": "studentId", "title": "學號", "width": "16%", "sortable": false },
+            { "key": "studentName", "title": "姓名", "width": "16%", "sortable": false },
+            { "key": "classText", "title": "班級", "sortable": false },
+            { "key": "scoreText", "title": "成績", "width": "12%", "sortable": false },
+            { "key": "gradeText", "title": "等第", "width": "10%", "sortable": false },
+            { "key": "resultText", "title": "結果", "width": "12%", "sortable": false }
+          ],
+          "data": [],
+          "pagination": false,
+          "selectableRows": "none",
+          "search": false,
+          "emptyText": "尚無修課學生"
+        },
+        "bindings": { "data": "rows" }
+      }
+    ]
+  }
+}

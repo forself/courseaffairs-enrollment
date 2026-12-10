@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "name": "CourseAffairsShellPage",
+  "type": "tool",
+  "description": "選課系統外殼：標題列（學年期、選課階段、示範身分、通知、登出）＋左側依角色分組的功能目錄＋右側內容區。",
+  "root": {
+    "type": "group",
+    "id": "shell",
+    "class_names": [
+      "app-shell"
+    ],
+    "layout": {
+      "mode": "stack",
+      "gap": "none"
+    },
+    "children": [
+      {
+        "type": "group",
+        "id": "shell-header",
+        "as": "header",
+        "class_names": [
+          "app-header"
+        ],
+        "layout": {
+          "mode": "row",
+          "gap": "md",
+          "align": "center"
+        },
+        "children": [
+          {
+            "type": "group",
+            "id": "shell-title",
+            "class_names": [
+              "app-header__title"
+            ],
+            "layout": {
+              "mode": "stack",
+              "gap": "none"
+            },
+            "children": [
+              {
+                "type": "component",
+                "id": "title",
+                "component": "Heading",
+                "options": {
+                  "text": "課務系統｜選課",
+                  "level": 1
+                }
+              },
+              {
+                "type": "component",
+                "id": "term",
+                "component": "Text",
+                "options": {
+                  "text": "",
+                  "variant": "muted"
+                },
+                "bindings": {
+                  "text": "termText"
+                }
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "id": "shell-tools",
+            "class_names": [
+              "app-header__tools"
+            ],
+            "layout": {
+              "mode": "row",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": [
+              {
+                "type": "component",
+                "id": "phase",
+                "component": "Tag",
+                "options": {
+                  "text": "",
+                  "variant": "info"
+                },
+                "bindings": {
+                  "text": "phaseText",
+                  "variant": "phaseVariant"
+                }
+              },
+              {
+                "type": "component",
+                "id": "identity",
+                "component": "Dropdown",
+                "options": {
+                  "variant": "basic",
+                  "placeholder": "選擇示範身分",
+                  "width": "340px"
+                },
+                "bindings": {
+                  "items": "identityItems",
+                  "value": "identityId"
+                },
+                "events": {
+                  "onChange": "shell.identity-change"
+                }
+              },
+              {
+                "type": "component",
+                "id": "notifications",
+                "component": "BasicButton",
+                "options": {
+                  "type": "custom",
+                  "variant": "secondary",
+                  "showIcon": false,
+                  "customLabel": "通知"
+                },
+                "bindings": {
+                  "customLabel": "notificationLabel"
+                },
+                "events": {
+                  "onClick": "shell.notifications"
+                }
+              },
+              {
+                "type": "component",
+                "id": "reset",
+                "component": "BasicButton",
+                "options": {
+                  "type": "custom",
+                  "variant": "text",
+                  "showIcon": false,
+                  "customLabel": "重置示範資料"
+                },
+                "events": {
+                  "onClick": "shell.reset"
+                }
+              },
+              {
+                "type": "component",
+                "id": "logout",
+                "component": "BasicButton",
+                "options": {
+                  "type": "custom",
+                  "variant": "text",
+                  "showIcon": false,
+                  "customLabel": "登出"
+                },
+                "events": {
+                  "onClick": "shell.logout"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "shell-body",
+        "class_names": [
+          "app-body"
+        ],
+        "layout": {
+          "mode": "row",
+          "gap": "none",
+          "align": "stretch"
+        },
+        "children": [
+          {
+            "type": "group",
+            "id": "shell-nav",
+            "as": "nav",
+            "aria_label": "功能目錄",
+            "class_names": [
+              "app-nav"
+            ],
+            "children": [
+              {
+                "type": "component",
+                "id": "menu",
+                "component": "SideMenu",
+                "options": {
+                  "width": "232px",
+                  "items": [
+                    {
+                      "id": "role-student",
+                      "text": "學生",
+                      "disabled": true
+                    },
+                    {
+                      "id": "student-offerings",
+                      "text": "開課查詢與加選"
+                    },
+                    {
+                      "id": "student-enrollments",
+                      "text": "我的選課"
+                    },
+                    {
+                      "id": "student-requests",
+                      "text": "加簽與停修申請"
+                    },
+                    {
+                      "id": "student-timetable",
+                      "text": "我的課表"
+                    },
+                    {
+                      "id": "student-transcript",
+                      "text": "我的成績單"
+                    },
+                    {
+                      "id": "role-instructor",
+                      "text": "教師",
+                      "disabled": true
+                    },
+                    {
+                      "id": "instructor-reviews",
+                      "text": "待審核申請"
+                    },
+                    {
+                      "id": "instructor-rosters",
+                      "text": "修課名單"
+                    },
+                    {
+                      "id": "instructor-timetable",
+                      "text": "授課課表"
+                    },
+                    {
+                      "id": "instructor-rollsheet",
+                      "text": "點名單"
+                    },
+                    {
+                      "id": "instructor-gradesheet",
+                      "text": "課程成績單"
+                    },
+                    {
+                      "id": "role-registrar",
+                      "text": "教務處",
+                      "disabled": true
+                    },
+                    {
+                      "id": "registrar-phase",
+                      "text": "選課階段"
+                    },
+                    {
+                      "id": "registrar-statistics",
+                      "text": "選課統計"
+                    },
+                    {
+                      "id": "registrar-rollsheet",
+                      "text": "點名單"
+                    },
+                    {
+                      "id": "registrar-transcript",
+                      "text": "學生成績單"
+                    },
+                    {
+                      "id": "role-guest",
+                      "text": "訪客",
+                      "disabled": true
+                    },
+                    {
+                      "id": "guest-offerings",
+                      "text": "開課查詢"
+                    }
+                  ]
+                },
+                "bindings": {
+                  "activeId": "menuActiveId"
+                },
+                "events": {
+                  "onSelect": "shell.menu-select"
+                }
+              }
+            ]
+          },
+          {
+            "type": "slot",
+            "id": "content",
+            "class_names": [
+              "app-content"
+            ],
+            "aria_label": "內容"
+          }
+        ]
+      }
+    ]
+  }
+}

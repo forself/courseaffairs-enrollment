@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "InstructorEmptyPage",
+  "type": "tool",
+  "description": "教師功能頁共用的空狀態（沒有待審核的申請、沒有授課的開課）。",
+  "root": {
+    "type": "group",
+    "id": "instructor-empty",
+    "layout": { "mode": "stack", "gap": "none" },
+    "children": [
+      {
+        "type": "component", "id": "instructor-empty-state", "component": "EmptyState",
+        "options": { "icon": "info", "title": "", "description": "" },
+        "bindings": { "title": "title", "description": "description" }
+      }
+    ]
+  }
+}

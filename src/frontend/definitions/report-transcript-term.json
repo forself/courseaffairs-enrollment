@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "ReportTranscriptTermPage",
+  "type": "tool",
+  "description": "成績單的單一學年期區段：學年期標題＋成績表＋該學期小計（修習學分、實得學分、學期平均）。同一份定義依學年期數量重複渲染，每次給不同 state。",
+  "root": {
+    "type": "group",
+    "id": "term",
+    "as": "section",
+    "class_names": ["report-term"],
+    "layout": { "mode": "stack", "gap": "xs" },
+    "children": [
+      { "type": "component", "id": "term-heading", "component": "Heading", "options": { "text": "", "level": 4 }, "bindings": { "text": "termLabel" } },
+      {
+        "type": "component",
+        "id": "term-grades",
+        "component": "DataTable",
+        "options": {
+          "columns": [
+            { "key": "courseCode", "title": "科目代碼", "width": "16%", "sortable": false },
+            { "key": "courseName", "title": "課程名稱", "sortable": false },
+            { "key": "courseType", "title": "必選修", "width": "10%", "sortable": false },
+            { "key": "credits", "title": "學分", "width": "8%", "sortable": false },
+            { "key": "scoreText", "title": "成績", "width": "10%", "sortable": false },
+            { "key": "gradeText", "title": "等第", "width": "8%", "sortable": false },
+            { "key": "resultText", "title": "結果", "width": "12%", "sortable": false }
+          ],
+          "data": [],
+          "pagination": false,
+          "selectableRows": "none",
+          "search": false,
+          "emptyText": "本學期沒有成績紀錄"
+        },
+        "bindings": { "data": "rows" }
+      },
+      {
+        "type": "group",
+        "id": "term-subtotal",
+        "class_names": ["report-pairs", "report-pairs--end"],
+        "children": [
+          { "type": "component", "id": "term-subtotal-list", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "subtotal" } }
+        ]
+      }
+    ]
+  }
+}

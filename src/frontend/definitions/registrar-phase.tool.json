@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "name": "RegistrarPhasePage",
+  "type": "tool",
+  "description": "教務處｜選課階段（E-ENR-03 開放選課階段、E-ENR-12 關閉選課階段）：目前階段、即時數字、手動切換按鈕與各階段說明。",
+  "root": {
+    "type": "group",
+    "id": "phase-root",
+    "class_names": ["registrar-phase"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "component",
+        "id": "phase-current",
+        "component": "Alert",
+        "options": { "variant": "info", "message": "" },
+        "bindings": { "message": "currentText", "variant": "currentVariant" }
+      },
+      {
+        "type": "component",
+        "id": "phase-stats",
+        "component": "StatGrid",
+        "options": { "columns": 4, "stats": [] },
+        "bindings": { "stats": "stats" }
+      },
+      {
+        "type": "group",
+        "id": "phase-switch",
+        "as": "section",
+        "aria_label": "切換選課階段",
+        "class_names": ["registrar-card"],
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "phase-switch-heading", "component": "Heading", "options": { "text": "切換選課階段", "level": 3 } },
+          {
+            "type": "component",
+            "id": "phase-switch-hint",
+            "component": "Text",
+            "options": {
+              "text": "按下要切換的階段，確認後立即生效；目前所在的階段不可重複選取。切換前請先參考上方的即時數字。",
+              "variant": "muted",
+              "tag": "p"
+            }
+          },
+          {
+            "type": "group",
+            "id": "phase-switch-buttons",
+            "class_names": ["registrar-phase__buttons"],
+            "layout": { "mode": "row", "gap": "sm", "align": "center" },
+            "children": [
+              {
+                "type": "component",
+                "id": "phase-switch-closed",
+                "component": "BasicButton",
+                "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "未開放", "disabled": false },
+                "bindings": { "customLabel": "buttons.closed.label", "disabled": "buttons.closed.disabled" },
+                "events": { "onClick": "phase.switch.closed" }
+              },
+              {
+                "type": "component",
+                "id": "phase-switch-adddrop",
+                "component": "BasicButton",
+                "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "加退選", "disabled": false },
+                "bindings": { "customLabel": "buttons.addDrop.label", "disabled": "buttons.addDrop.disabled" },
+                "events": { "onClick": "phase.switch.addDrop" }
+              },
+              {
+                "type": "component",
+                "id": "phase-switch-withdrawal",
+                "component": "BasicButton",
+                "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "停修期間", "disabled": false },
+                "bindings": { "customLabel": "buttons.withdrawal.label", "disabled": "buttons.withdrawal.disabled" },
+                "events": { "onClick": "phase.switch.withdrawal" }
+              },
+              {
+                "type": "component",
+                "id": "phase-switch-ended",
+                "component": "BasicButton",
+                "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "已結束", "disabled": false },
+                "bindings": { "customLabel": "buttons.ended.label", "disabled": "buttons.ended.disabled" },
+                "events": { "onClick": "phase.switch.ended" }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "phase-guide",
+        "as": "section",
+        "aria_label": "各階段說明",
+        "class_names": ["registrar-card"],
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "phase-guide-heading", "component": "Heading", "options": { "text": "各階段學生可以進行的操作", "level": 3 } },
+          {
+            "type": "component",
+            "id": "phase-guide-table",
+            "component": "DataTable",
+            "options": {
+              "columns": [
+                { "key": "label", "title": "選課階段", "width": "140px", "sortable": false },
+                { "key": "allowed", "title": "學生可以進行的操作", "sortable": false },
+                { "key": "currentText", "title": "目前階段", "width": "110px", "sortable": false }
+              ],
+              "data": [],
+              "pagination": false,
+              "selectableRows": "none",
+              "search": false,
+              "emptyText": "沒有階段資料"
+            },
+            "bindings": { "data": "guideRows" }
+          }
+        ]
+      }
+    ]
+  }
+}

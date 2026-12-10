@@ -1,0 +1,19 @@
+/* instructor 區塊的版面樣式 — 只用 var(--cl-*) token,不重新實作控制項。 */
+
+/* 待審核申請／修課名單：空狀態與內容區塊互斥顯示 */
+.instructor-section[hidden] { display: none; }
+
+/* 待審核申請只有一個搜尋條件：不讓下拉撐滿整列 */
+.instructor-section .dynamic-list__search { max-width: 420px; }
+
+/* 修課名單的選擇區：左側選擇開課，右側顯示該開課的摘要 */
+.instructor-roster-picker__select { flex: 0 1 380px; min-width: min(280px, 100%); }
+.instructor-roster-picker__info { flex: 1 1 360px; min-width: 0; }
+
+/* 審核對話框：申請內容與審核歷程各成一個區塊 */
+.instructor-review-detail > section {
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    padding: 12px 16px;
+}
+.instructor-review-detail h4 { margin: 0; }

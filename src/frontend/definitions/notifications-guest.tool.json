@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "NotificationsGuestPage",
+  "type": "tool",
+  "description": "通知頁在訪客身分下的提示：訪客沒有通知，不顯示通知列表。",
+  "root": {
+    "type": "group",
+    "id": "notifications-guest",
+    "class_names": ["notifications-guest"],
+    "layout": { "mode": "stack", "gap": "sm" },
+    "children": [
+      {
+        "type": "component",
+        "id": "notifications-guest-empty",
+        "component": "EmptyState",
+        "options": {
+          "icon": "mail",
+          "title": "訪客沒有通知",
+          "description": "通知只會發給學生、教師與教務處人員。請用右上角的示範身分切換成其他身分後再查看。"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "ReportToolbarPrintPage",
+  "type": "tool",
+  "description": "報表操作列（無選擇條件）：說明文字與「列印」按鈕。用於課表與學生本人的成績單。",
+  "root": {
+    "type": "group",
+    "id": "report-toolbar",
+    "class_names": ["report-toolbar"],
+    "layout": { "mode": "row", "gap": "md", "align": "center" },
+    "children": [
+      {
+        "type": "group",
+        "id": "report-toolbar-hint",
+        "class_names": ["report-toolbar__hint"],
+        "children": [
+          { "type": "component", "id": "report-hint", "component": "Text", "options": { "text": "", "variant": "muted" }, "bindings": { "text": "hint" } }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "report-toolbar-actions",
+        "class_names": ["report-toolbar__actions"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          {
+            "type": "component",
+            "id": "report-print",
+            "component": "BasicButton",
+            "options": { "type": "confirm", "customLabel": "列印", "showIcon": false, "disabled": false },
+            "bindings": { "disabled": "printDisabled" },
+            "events": { "onClick": "report.print" }
+          }
+        ]
+      }
+    ]
+  }
+}

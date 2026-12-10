@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "StudentRequestDetailPage",
+  "type": "tool",
+  "description": "申請明細對話框：上半為申請內容，下半為審核歷程（加簽一關：授課教師；停修三關：導師→授課教師→系所主管）。",
+  "root": {
+    "type": "group",
+    "id": "request-detail",
+    "class_names": ["student-request-detail"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "group",
+        "id": "request-content",
+        "as": "section",
+        "aria_label": "申請內容",
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "request-content-heading", "component": "Heading", "options": { "text": "申請內容", "level": 4 } },
+          { "type": "component", "id": "request-content-list", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "items" } }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "request-history",
+        "as": "section",
+        "aria_label": "審核歷程",
+        "layout": { "mode": "stack", "gap": "sm" },
+        "children": [
+          { "type": "component", "id": "request-history-heading", "component": "Heading", "options": { "text": "審核歷程", "level": 4 } },
+          { "type": "component", "id": "request-history-flow", "component": "Text", "options": { "text": "", "variant": "caption", "tag": "p" }, "bindings": { "text": "flowText" } },
+          {
+            "type": "component",
+            "id": "request-history-timeline",
+            "component": "ApprovalTimeline",
+            "options": { "steps": [], "ariaLabel": "審核歷程", "emptyText": "尚無審核紀錄" },
+            "bindings": { "steps": "steps" }
+          }
+        ]
+      }
+    ]
+  }
+}

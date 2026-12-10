@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "ReportHeadPage",
+  "type": "tool",
+  "description": "報表共用抬頭：報表名稱、學年期（副標）、對象資料（鍵值表）與製表時間。課表、成績單、點名單、課程成績單共用。",
+  "root": {
+    "type": "group",
+    "id": "report-head",
+    "as": "header",
+    "class_names": ["report-head"],
+    "layout": { "mode": "stack", "gap": "xs" },
+    "children": [
+      { "type": "component", "id": "report-title", "component": "Heading", "options": { "text": "", "level": 3, "align": "center" }, "bindings": { "text": "title" } },
+      { "type": "component", "id": "report-subtitle", "component": "Text", "options": { "text": "", "variant": "muted", "tag": "p", "align": "center" }, "bindings": { "text": "subtitle" } },
+      {
+        "type": "group",
+        "id": "report-meta",
+        "class_names": ["report-meta"],
+        "children": [
+          { "type": "component", "id": "report-meta-list", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "meta" } }
+        ]
+      },
+      { "type": "component", "id": "report-generated", "component": "Text", "options": { "text": "", "variant": "caption", "tag": "p", "align": "right" }, "bindings": { "text": "generatedText" } }
+    ]
+  }
+}

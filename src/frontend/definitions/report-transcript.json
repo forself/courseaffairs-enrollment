@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "ReportTranscriptPage",
+  "type": "tool",
+  "description": "成績單報表本體的外框：各學年期區段的插槽（每個學年期各掛一份 report-transcript-term）＋總計（累計實得學分、總平均）。",
+  "root": {
+    "type": "group",
+    "id": "transcript-body",
+    "class_names": ["report-body", "report-transcript"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      { "type": "slot", "id": "transcript-terms", "class_names": ["report-terms"], "aria_label": "各學年期成績" },
+      {
+        "type": "group",
+        "id": "transcript-total",
+        "as": "section",
+        "aria_label": "總計",
+        "class_names": ["report-total"],
+        "layout": { "mode": "stack", "gap": "xs" },
+        "children": [
+          { "type": "component", "id": "transcript-total-heading", "component": "Heading", "options": { "text": "總計", "level": 4 } },
+          {
+            "type": "group",
+            "id": "transcript-total-pairs",
+            "class_names": ["report-pairs", "report-pairs--end"],
+            "children": [
+              { "type": "component", "id": "transcript-total-list", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "totals" } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "name": "ReportToolbarRollsheetPage",
+  "type": "tool",
+  "description": "點名單操作列：開課下拉選單、場次範圍下拉選單與「列印」按鈕（列印目前選的那一段場次）。",
+  "root": {
+    "type": "group",
+    "id": "report-toolbar",
+    "class_names": ["report-toolbar"],
+    "layout": { "mode": "row", "gap": "md", "align": "end" },
+    "children": [
+      {
+        "type": "group",
+        "id": "report-toolbar-target",
+        "class_names": ["report-toolbar__field", "report-toolbar__field--wide"],
+        "layout": { "mode": "stack", "gap": "xs" },
+        "children": [
+          { "type": "component", "id": "report-target-label", "component": "Text", "options": { "text": "開課", "variant": "label" } },
+          {
+            "type": "component",
+            "id": "report-target",
+            "component": "Dropdown",
+            "options": { "variant": "searchable", "placeholder": "請選擇開課", "width": "100%", "clearable": false },
+            "bindings": { "items": "targetItems", "value": "targetId" },
+            "events": { "onChange": "report.target-change" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "report-toolbar-range",
+        "class_names": ["report-toolbar__field"],
+        "layout": { "mode": "stack", "gap": "xs" },
+        "children": [
+          { "type": "component", "id": "report-range-label", "component": "Text", "options": { "text": "場次範圍", "variant": "label" } },
+          {
+            "type": "component",
+            "id": "report-range",
+            "component": "Dropdown",
+            "options": { "variant": "basic", "placeholder": "請選擇場次範圍", "width": "100%", "clearable": false },
+            "bindings": { "items": "rangeItems", "value": "rangeId" },
+            "events": { "onChange": "report.range-change" }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "id": "report-toolbar-actions",
+        "class_names": ["report-toolbar__actions"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          {
+            "type": "component",
+            "id": "report-print",
+            "component": "BasicButton",
+            "options": { "type": "confirm", "customLabel": "列印", "showIcon": false, "disabled": false },
+            "bindings": { "disabled": "printDisabled" },
+            "events": { "onClick": "report.print" }
+          }
+        ]
+      }
+    ]
+  }
+}

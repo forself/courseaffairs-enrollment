@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "StudentRequestsEmptyPage",
+  "type": "tool",
+  "description": "加簽與停修申請的空狀態：尚無任何申請時顯示，並引導到可提出申請的功能頁。",
+  "root": {
+    "type": "group",
+    "id": "requests-empty",
+    "class_names": ["student-requests-empty"],
+    "layout": { "mode": "stack", "gap": "sm" },
+    "children": [
+      {
+        "type": "component",
+        "id": "requests-empty-state",
+        "component": "EmptyState",
+        "options": {
+          "icon": "info",
+          "title": "目前沒有任何加簽或停修申請",
+          "description": "課程額滿或不符限修條件時，可到「開課查詢與加選」向授課教師申請加簽；停修期間可到「我的選課」對已選課程申請停修。"
+        }
+      },
+      {
+        "type": "group",
+        "id": "requests-empty-links",
+        "class_names": ["student-requests-empty__links"],
+        "layout": { "mode": "row", "gap": "sm", "align": "center" },
+        "children": [
+          {
+            "type": "component",
+            "id": "requests-empty-offerings",
+            "component": "BasicButton",
+            "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "前往開課查詢與加選" },
+            "events": { "onClick": "requests.go-offerings" }
+          },
+          {
+            "type": "component",
+            "id": "requests-empty-enrollments",
+            "component": "BasicButton",
+            "options": { "type": "custom", "variant": "secondary", "showIcon": false, "customLabel": "前往我的選課" },
+            "events": { "onClick": "requests.go-enrollments" }
+          }
+        ]
+      }
+    ]
+  }
+}

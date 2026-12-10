@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "ReportTimetablePage",
+  "type": "tool",
+  "description": "課表報表本體（E-SCH-12 課表查詢、E-ENR-17 個人課表）：週課表（TimeGrid）＋課程清單＋學分小計或授課時數。學生與教師共用。",
+  "root": {
+    "type": "group",
+    "id": "timetable-body",
+    "class_names": ["report-body", "report-timetable"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "component",
+        "id": "timetable-grid",
+        "component": "TimeGrid",
+        "options": {
+          "columns": [],
+          "slots": [],
+          "items": [],
+          "readonly": true,
+          "slotHeight": 48,
+          "columnMinWidth": 88,
+          "slotLabelWidth": 132,
+          "ariaLabel": "週課表"
+        },
+        "bindings": { "columns": "grid.columns", "slots": "grid.slots", "items": "grid.items" },
+        "events": { "onItemClick": "timetable.open-offering" }
+      },
+      {
+        "type": "group",
+        "id": "timetable-hint",
+        "class_names": ["no-print"],
+        "children": [
+          { "type": "component", "id": "timetable-hint-text", "component": "Text", "options": { "text": "點選課表上的課程，可查看該開課的資料與課程大綱。", "variant": "caption", "tag": "p" } }
+        ]
+      },
+      { "type": "component", "id": "timetable-list-heading", "component": "Heading", "options": { "text": "課程清單", "level": 4 } },
+      {
+        "type": "component",
+        "id": "timetable-courses",
+        "component": "DataTable",
+        "options": {
+          "columns": [
+            { "key": "code", "title": "選課代碼", "sortable": false },
+            { "key": "courseName", "title": "課程名稱", "sortable": false },
+            { "key": "courseType", "title": "必選修", "sortable": false },
+            { "key": "credits", "title": "學分", "sortable": false },
+            { "key": "instructorName", "title": "授課教師", "sortable": false },
+            { "key": "timeText", "title": "上課時間", "sortable": false },
+            { "key": "roomName", "title": "教室", "sortable": false }
+          ],
+          "data": [],
+          "pagination": false,
+          "selectableRows": "none",
+          "search": false,
+          "emptyText": "沒有課程"
+        },
+        "bindings": { "data": "rows" }
+      },
+      {
+        "type": "group",
+        "id": "timetable-summary",
+        "class_names": ["report-pairs", "report-pairs--end"],
+        "children": [
+          { "type": "component", "id": "timetable-summary-list", "component": "DescriptionList", "options": { "items": [] }, "bindings": { "items": "summary" } }
+        ]
+      }
+    ]
+  }
+}

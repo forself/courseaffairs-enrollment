@@ -1,0 +1,29 @@
+{
+  "page": {
+    "pageName": "通知",
+    "entity": "notification",
+    "view": "adminList"
+  },
+  "searchFields": [],
+  "columns": [
+    { "key": "timeText", "title": "時間", "width": "150px" },
+    { "key": "title", "title": "標題", "width": "220px" },
+    { "key": "message", "title": "內容" },
+    { "key": "readText", "title": "狀態", "format": "badge", "width": "80px" },
+    { "key": "id", "title": "通知序號", "hidden": true },
+    { "key": "hideMarkRead", "title": "hideMarkRead", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "我的通知（共 {count} 則）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "110px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "目前沒有通知" }
+  },
+  "actions": [
+    { "id": "markAllRead", "label": "全部標為已讀", "placement": "toolbar", "order": 1 },
+    { "id": "markRead", "label": "標為已讀", "placement": "row", "order": 1, "hiddenWhen": { "field": "hideMarkRead", "equals": true } }
+  ]
+}

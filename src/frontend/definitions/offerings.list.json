@@ -1,0 +1,65 @@
+{
+  "page": {
+    "pageName": "開課查詢",
+    "entity": "offering",
+    "view": "adminList"
+  },
+  "searchFields": [
+    { "name": "keyword", "label": "關鍵字", "type": "text", "placeholder": "課程名稱、科目代碼、選課代碼或教師", "formRow": 1, "formCol": 4 },
+    { "name": "deptId", "label": "開課單位", "type": "select", "formRow": 1, "formCol": 2, "options": [] },
+    {
+      "name": "courseType", "label": "必選修別", "type": "select", "formRow": 1, "formCol": 2,
+      "options": [
+        { "value": "必修", "label": "必修" },
+        { "value": "選修", "label": "選修" },
+        { "value": "通識", "label": "通識" }
+      ]
+    },
+    {
+      "name": "day", "label": "星期", "type": "select", "formRow": 1, "formCol": 2,
+      "options": [
+        { "value": "1", "label": "星期一" },
+        { "value": "2", "label": "星期二" },
+        { "value": "3", "label": "星期三" },
+        { "value": "4", "label": "星期四" },
+        { "value": "5", "label": "星期五" }
+      ]
+    },
+    { "name": "onlyAvailable", "label": "只顯示尚有名額", "type": "checkbox", "formRow": 1, "formCol": 2 }
+  ],
+  "columns": [
+    { "key": "code", "title": "選課代碼", "width": "90px" },
+    { "key": "courseName", "title": "課程名稱" },
+    { "key": "courseType", "title": "必選修", "width": "70px" },
+    { "key": "credits", "title": "學分", "width": "60px" },
+    { "key": "deptName", "title": "開課單位" },
+    { "key": "instructorName", "title": "授課教師" },
+    { "key": "timeText", "title": "上課時間" },
+    { "key": "roomName", "title": "教室" },
+    { "key": "accessibleText", "title": "無障礙", "width": "70px" },
+    { "key": "quotaText", "title": "已選/上限", "width": "90px" },
+    { "key": "waitlisted", "title": "候補", "width": "60px" },
+    { "key": "restrictionText", "title": "限修條件" },
+    { "key": "ineligibleReason", "title": "無法直接加選的原因" },
+    { "key": "myStatusText", "title": "我的狀態", "format": "badge", "width": "100px" },
+    { "key": "id", "title": "開課序號", "hidden": true },
+    { "key": "hideEnroll", "title": "hideEnroll", "hidden": true },
+    { "key": "hideOverride", "title": "hideOverride", "hidden": true },
+    { "key": "hideCancelWaitlist", "title": "hideCancelWaitlist", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "已公告開課（共 {count} 筆）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "260px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "沒有符合條件的開課" }
+  },
+  "actions": [
+    { "id": "syllabus", "label": "課程大綱", "placement": "row", "order": 1 },
+    { "id": "enroll", "label": "加選", "placement": "row", "order": 2, "hiddenWhen": { "field": "hideEnroll", "equals": true } },
+    { "id": "override", "label": "申請加簽", "placement": "row", "order": 3, "hiddenWhen": { "field": "hideOverride", "equals": true } },
+    { "id": "cancelWaitlist", "label": "取消候補", "placement": "row", "order": 4, "hiddenWhen": { "field": "hideCancelWaitlist", "equals": true } }
+  ]
+}

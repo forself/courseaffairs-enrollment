@@ -1,0 +1,41 @@
+{
+  "page": {
+    "pageName": "待審核申請",
+    "entity": "pendingReview",
+    "view": "adminList"
+  },
+  "searchFields": [
+    {
+      "name": "type", "label": "申請類別", "type": "select", "formRow": 1, "formCol": 3,
+      "options": [
+        { "value": "override", "label": "加簽" },
+        { "value": "withdrawal", "label": "停修" }
+      ]
+    }
+  ],
+  "columns": [
+    { "key": "id", "title": "申請編號", "width": "110px" },
+    { "key": "typeText", "title": "類別", "format": "badge", "width": "80px" },
+    { "key": "myStepRole", "title": "我的關卡", "width": "100px" },
+    { "key": "studentName", "title": "學生" },
+    { "key": "studentClassText", "title": "班級" },
+    { "key": "courseName", "title": "課程名稱" },
+    { "key": "code", "title": "選課代碼", "width": "90px" },
+    { "key": "quotaText", "title": "已選/上限", "width": "90px" },
+    { "key": "approvedOverrides", "title": "已核准加簽數", "width": "110px" },
+    { "key": "createdAtText", "title": "申請時間", "width": "150px" },
+    { "key": "type", "title": "type", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "輪到我審核的申請（共 {count} 筆）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "100px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "沒有符合條件的待審核申請" }
+  },
+  "actions": [
+    { "id": "review", "label": "審核", "placement": "row", "order": 1 }
+  ]
+}

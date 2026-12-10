@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "RegistrarStatisticsSummaryPage",
+  "type": "tool",
+  "description": "教務處｜選課統計摘要（E-ENR-20 選課統計、E-ENR-13 未達開課人數檢查）：全校即時數字。",
+  "root": {
+    "type": "group",
+    "id": "statistics-summary",
+    "class_names": ["registrar-statistics"],
+    "layout": { "mode": "stack", "gap": "sm" },
+    "children": [
+      {
+        "type": "component",
+        "id": "statistics-stats",
+        "component": "StatGrid",
+        "options": { "columns": 3, "stats": [] },
+        "bindings": { "stats": "stats" }
+      },
+      {
+        "type": "component",
+        "id": "statistics-note",
+        "component": "Text",
+        "options": {
+          "text": "摘要為全部開課的即時數字，不受下方搜尋條件影響。",
+          "variant": "caption",
+          "tag": "p"
+        }
+      }
+    ]
+  }
+}

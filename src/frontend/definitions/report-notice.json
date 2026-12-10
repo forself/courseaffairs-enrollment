@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "ReportNoticePage",
+  "type": "tool",
+  "description": "報表共用的提示區：沒有可顯示的報表（無資料或目前身分無權檢視）時，取代報表本體顯示。",
+  "root": {
+    "type": "group",
+    "id": "report-notice",
+    "class_names": ["report-notice"],
+    "children": [
+      {
+        "type": "component",
+        "id": "report-notice-state",
+        "component": "EmptyState",
+        "options": { "icon": "info", "title": "", "description": "" },
+        "bindings": { "icon": "icon", "title": "title", "description": "description" }
+      }
+    ]
+  }
+}

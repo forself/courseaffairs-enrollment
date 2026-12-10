@@ -1,0 +1,27 @@
+{
+  "page": {
+    "pageName": "審核申請",
+    "entity": "requestReview",
+    "view": "form"
+  },
+  "fields": [
+    {
+      "fieldName": "decision", "label": "審核結果", "fieldType": "radio", "isRequired": true,
+      "requiredMessage": "請選擇審核結果",
+      "formRow": 1, "formCol": 12,
+      "optionsSource": {
+        "type": "static",
+        "items": [
+          { "value": "核准", "label": "核准" },
+          { "value": "退回", "label": "退回" }
+        ]
+      }
+    },
+    {
+      "fieldName": "comment", "label": "審核意見（退回時必填，會通知學生）", "fieldType": "textarea",
+      "placeholder": "最多 200 字",
+      "maxLengthMessage": "審核意見不可超過 200 字",
+      "formRow": 2, "formCol": 12, "rows": 3, "validation": { "maxLength": 200 }
+    }
+  ]
+}

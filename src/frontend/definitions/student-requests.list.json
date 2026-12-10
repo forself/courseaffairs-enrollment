@@ -1,0 +1,49 @@
+{
+  "page": {
+    "pageName": "加簽與停修申請",
+    "entity": "enrollmentRequest",
+    "view": "adminList"
+  },
+  "searchFields": [
+    {
+      "name": "type", "label": "類別", "type": "select", "formRow": 1, "formCol": 3,
+      "options": [
+        { "value": "override", "label": "加簽" },
+        { "value": "withdrawal", "label": "停修" }
+      ]
+    },
+    {
+      "name": "status", "label": "狀態", "type": "select", "formRow": 1, "formCol": 3,
+      "options": [
+        { "value": "審核中", "label": "審核中" },
+        { "value": "核准", "label": "核准" },
+        { "value": "退回", "label": "退回" },
+        { "value": "已撤回", "label": "已撤回" }
+      ]
+    }
+  ],
+  "columns": [
+    { "key": "id", "title": "申請編號", "width": "110px" },
+    { "key": "typeText", "title": "類別", "width": "70px" },
+    { "key": "courseName", "title": "課程名稱" },
+    { "key": "code", "title": "選課代碼", "width": "80px" },
+    { "key": "instructorName", "title": "授課教師" },
+    { "key": "createdAtText", "title": "申請時間" },
+    { "key": "status", "title": "狀態", "format": "badge" },
+    { "key": "currentStepText", "title": "目前關卡" },
+    { "key": "hideWithdrawRequest", "title": "hideWithdrawRequest", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "我的申請（共 {count} 筆）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "150px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "沒有符合條件的申請" }
+  },
+  "actions": [
+    { "id": "view", "label": "檢視", "placement": "row", "order": 1 },
+    { "id": "withdrawRequest", "label": "撤回", "placement": "row", "order": 2, "hiddenWhen": { "field": "hideWithdrawRequest", "equals": true } }
+  ]
+}

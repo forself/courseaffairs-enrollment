@@ -1,0 +1,30 @@
+{
+  "page": {
+    "pageName": "候補中課程",
+    "entity": "waitlist",
+    "view": "adminList"
+  },
+  "columns": [
+    { "key": "code", "title": "選課代碼", "width": "80px" },
+    { "key": "courseName", "title": "課程名稱" },
+    { "key": "credits", "title": "學分", "width": "60px" },
+    { "key": "instructorName", "title": "授課教師" },
+    { "key": "timeText", "title": "上課時間" },
+    { "key": "position", "title": "候補序", "width": "80px" },
+    { "key": "createdAtText", "title": "登記時間" },
+    { "key": "id", "title": "候補序號", "hidden": true },
+    { "key": "offeringId", "title": "開課序號", "hidden": true }
+  ],
+  "table": {
+    "titleTemplate": "候補中課程（共 {count} 筆）",
+    "selectableRows": "none",
+    "search": false,
+    "actionColumnTitle": "操作",
+    "actionColumnWidth": "120px",
+    "rowsPerPageOptions": [10, 20, 50],
+    "textLabels": { "noMatch": "目前沒有候補中的課程" }
+  },
+  "actions": [
+    { "id": "cancelWaitlist", "label": "取消候補", "placement": "row", "order": 1 }
+  ]
+}

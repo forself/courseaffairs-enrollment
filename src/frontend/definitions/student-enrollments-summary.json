@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "StudentEnrollmentsSummaryPage",
+  "type": "tool",
+  "description": "我的選課摘要：學分與課程數統計、選課清單確認狀態、確認選課清單按鈕、目前選課階段說明。",
+  "root": {
+    "type": "group",
+    "id": "enrollments-summary",
+    "class_names": ["student-summary"],
+    "layout": { "mode": "stack", "gap": "md" },
+    "children": [
+      {
+        "type": "component",
+        "id": "enrollments-stats",
+        "component": "StatGrid",
+        "options": { "columns": 4, "stats": [] },
+        "bindings": { "stats": "stats" }
+      },
+      {
+        "type": "group",
+        "id": "enrollments-confirm-row",
+        "class_names": ["student-summary__confirm"],
+        "layout": { "mode": "row", "gap": "md", "align": "center" },
+        "children": [
+          {
+            "type": "group",
+            "id": "enrollments-confirm-status",
+            "class_names": ["student-summary__status"],
+            "layout": { "mode": "stack", "gap": "none" },
+            "children": [
+              {
+                "type": "component",
+                "id": "enrollments-confirm-alert",
+                "component": "Alert",
+                "options": { "variant": "info", "message": "" },
+                "bindings": { "variant": "confirmVariant", "message": "confirmMessage" }
+              }
+            ]
+          },
+          {
+            "type": "component",
+            "id": "enrollments-confirm-button",
+            "component": "BasicButton",
+            "options": { "type": "confirm", "showIcon": false, "customLabel": "確認選課清單" },
+            "events": { "onClick": "enrollments.confirm" }
+          }
+        ]
+      },
+      {
+        "type": "component",
+        "id": "enrollments-phase",
+        "component": "Text",
+        "options": { "text": "", "variant": "muted", "tag": "p" },
+        "bindings": { "text": "phaseText" }
+      }
+    ]
+  }
+}

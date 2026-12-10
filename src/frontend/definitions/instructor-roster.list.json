@@ -1,0 +1,22 @@
+{
+  "page": {
+    "pageName": "修課名單",
+    "entity": "rosterEntry",
+    "view": "adminList"
+  },
+  "columns": [
+    { "key": "studentId", "title": "學號", "width": "120px" },
+    { "key": "studentName", "title": "姓名" },
+    { "key": "classText", "title": "班級" },
+    { "key": "methodText", "title": "選課方式", "width": "110px" },
+    { "key": "statusText", "title": "狀態", "format": "badge", "width": "100px" },
+    { "key": "changedAtText", "title": "異動時間", "width": "160px" }
+  ],
+  "table": {
+    "titleTemplate": "修課名單（共 {count} 人）",
+    "selectableRows": "none",
+    "search": false,
+    "rowsPerPageOptions": [20, 50, 100],
+    "textLabels": { "noMatch": "這門開課目前沒有修課學生" }
+  }
+}

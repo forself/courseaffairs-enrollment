@@ -1,0 +1,161 @@
+/* reports 區塊的版面樣式 — 只用 var(--cl-*) token,不重新實作控制項。
+   報表頁(課表、成績單、點名單、課程成績單)的結構:
+     .page-section.no-print                → 共用頁首、操作列(列印時由 main.css 的 .no-print 隱藏)
+     .page-section.report-notice-section   → 沒有報表可顯示時的提示(無資料或無權檢視)
+     .page-section.report-sheet            → 報表紙面:report-head(抬頭)+ 報表本體;列印時只留這一塊
+   紙張方向以具名頁面指定:.report-sheet 直向、.report-sheet--landscape 橫向(點名單)。 */
+
+/* ── 操作列 ── */
+.report-toolbar { justify-content: space-between; }
+.report-toolbar__hint { flex: 1 1 320px; min-width: 0; }
+.report-toolbar__field { flex: 0 1 300px; min-width: 220px; }
+.report-toolbar__field--wide { flex: 1 1 380px; max-width: 560px; }
+.report-toolbar__actions { margin-left: auto; }
+
+/* ── 報表紙面 ── */
+.report-sheet {
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border);
+    border-radius: var(--cl-radius-md);
+    padding: 24px 28px;
+}
+.report-sheet[hidden],
+.report-notice-section[hidden] { display: none; }
+.report-sheet > .dynamic-tool + .dynamic-tool { margin-top: 16px; }
+
+/* 抬頭:報表名稱、學年期、對象資料、製表時間 */
+.report-head {
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cl-border-dark);
+}
+.report-meta { margin-top: 8px; }
+/* DescriptionList 預設是「標籤/值」兩欄直排;抬頭改成每列三組,節省紙面高度 */
+.report-meta .cl-desclist {
+    grid-template-columns: repeat(3, max-content minmax(0, 1fr)) !important;
+    gap: 4px 10px !important;
+}
+
+/* 小計/總計:一列並排的「標籤 值」 */
+.report-pairs .cl-desclist {
+    grid-template-columns: repeat(4, max-content max-content) !important;
+    gap: 4px 8px !important;
+}
+.report-pairs--end .cl-desclist { justify-content: end; }
+.report-pairs dd {
+    margin: 0 20px 0 0 !important;
+    font-weight: 700;
+}
+.report-pairs dd:last-child { margin-right: 0 !important; }
+.report-total {
+    padding-top: 10px;
+    border-top: 2px solid var(--cl-border-dark);
+}
+.report-terms > .dynamic-tool + .dynamic-tool { margin-top: 20px; }
+
+/* ── 報表內的表格:細框線、白底,螢幕與紙本同一個樣子 ──
+   DataTable.css 由元件以 <link> 動態載入、順序在本檔之後,所以選擇器多帶一層 .b4a-dt 提高權重。 */
+.report-sheet .b4a-dt .b4a-dt__toolbar { display: none; }
+.report-sheet .b4a-dt .b4a-dt__table { border-collapse: collapse; }
+.report-sheet .b4a-dt .b4a-dt__th,
+.report-sheet .b4a-dt .b4a-dt__td {
+    border: 1px solid var(--cl-border-dark);
+    padding: 5px 8px;
+    font-size: var(--cl-font-size-md);
+}
+.report-sheet .b4a-dt .b4a-dt__th {
+    background-color: var(--cl-bg-secondary);
+    color: var(--cl-text);
+    cursor: default;
+}
+.report-sheet .b4a-dt .b4a-dt__tr,
+.report-sheet .b4a-dt .b4a-dt__tr:hover { background-color: var(--cl-bg); }
+.report-sheet .b4a-dt .b4a-dt__td--empty { padding: 20px 8px; }
+
+/* 點名表:場次欄等寬、格子留白供簽到或劃記;
+   固定欄已佔去一部分寬度,表格設最小寬度(小於橫向 A4 的可印寬度),視窗較窄時改為水平捲動而不是把場次欄擠扁 */
+.report-rollsheet .b4a-dt .b4a-dt__table { table-layout: fixed; min-width: 960px; }
+.report-rollsheet .b4a-dt .b4a-dt__th,
+.report-rollsheet .b4a-dt .b4a-dt__td {
+    height: 30px;
+    padding: 3px 4px;
+    overflow-wrap: anywhere;
+}
+.report-rollsheet .b4a-dt .b4a-dt__th { font-size: var(--cl-font-size-sm); padding: 3px 2px; }
+.report-rollsheet .b4a-dt .b4a-dt__th-inner { flex-wrap: wrap; }
+
+/* 課程成績單的統計卡:紙面上不需要陰影與浮起效果;沒有指定圖示,不留空的圖示方塊 */
+.report-stats .social-stat-card {
+    border: 1px solid var(--cl-border);
+    box-shadow: none !important;
+    transform: none !important;
+    padding: 12px 16px !important;
+}
+.report-stats .social-stat-card__icon { display: none !important; }
+
+/* ── 列印 ──
+   main.css 已隱藏 .app-header、.app-nav、.no-print;這裡處理報表頁自己的版面:
+   只留報表紙面、解除外殼的彈性版面與捲動容器(避免表格被截斷)、每頁重複表頭、指定紙張方向。
+   外殼相關的規則都以 :has(.report-sheet) 限定在報表頁,不影響其他頁面的列印。 */
+@page report-portrait { size: A4 portrait; margin: 12mm; }
+@page report-landscape { size: A4 landscape; margin: 10mm; }
+
+@media print {
+    /* 掛在 body 下的浮層(通知、對話框、下拉選單)不進紙本 */
+    body:has(.report-sheet) > :not(#app) { display: none !important; }
+    #app:has(.report-sheet) .app-shell { min-height: 0; }
+    #app:has(.report-sheet) .app-shell,
+    #app:has(.report-sheet) .app-body,
+    #app:has(.report-sheet) .app-content { display: block; }
+
+    .report-sheet {
+        page: report-portrait;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+    .report-sheet--landscape { page: report-landscape; }
+    .report-notice-section { border: 0; }
+
+    /* 區塊改為一般流向,分頁演算法才能在列與列之間斷頁 */
+    .report-sheet .dynamic-tool--stack { display: block; }
+    .report-sheet .dynamic-tool--stack > * + * { margin-top: 10px; }
+    .report-sheet .report-head.dynamic-tool--stack > * + * { margin-top: 4px; }
+
+    /* 表格:不裁切、不在列中間斷頁、每頁重複表頭 */
+    .report-sheet .b4a-dt .b4a-dt__scroll { overflow: visible !important; max-height: none !important; }
+    .report-sheet .b4a-dt .b4a-dt__table { width: 100%; }
+    .report-sheet .b4a-dt thead { display: table-header-group; }
+    .report-sheet .b4a-dt tr { break-inside: avoid; page-break-inside: avoid; }
+    .report-sheet .b4a-dt .b4a-dt__th,
+    .report-sheet .b4a-dt .b4a-dt__td { font-size: 10.5pt; }
+    .report-rollsheet .b4a-dt .b4a-dt__th { font-size: 9pt; }
+    .report-rollsheet .b4a-dt .b4a-dt__td { height: 8mm; }
+    .report-sheet .b4a-dt .b4a-dt__th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* 標題不落單在頁尾;學期區段與總計盡量整塊留在同一頁 */
+    .report-sheet .cl-heading { break-after: avoid; page-break-after: avoid; }
+    .report-term,
+    .report-total,
+    .report-pairs,
+    .report-stats { break-inside: avoid; page-break-inside: avoid; }
+
+    /* 週課表:整張不跨頁、不裁切,課程色塊照印 */
+    .report-timetable .b4a-timegrid {
+        overflow: visible !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    .report-timetable .b4a-timegrid__scroller { overflow: visible !important; }
+    .report-timetable .b4a-timegrid__header { position: static !important; }
+    .report-timetable .b4a-timegrid__item,
+    .report-timetable .b4a-timegrid__colheader,
+    .report-timetable .b4a-timegrid__corner,
+    .report-timetable .b4a-timegrid__slot {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
