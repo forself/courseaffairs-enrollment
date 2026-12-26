@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bricks4Agent 提交前檢查（由 node scripts/b4a-check.mjs --install-hook 產生）
+exec node scripts/b4a-check.mjs --staged

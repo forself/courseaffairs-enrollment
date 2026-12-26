@@ -1,0 +1,6 @@
+{
+  "protected": [
+    "src/frontend/core/Router.js",
+    "src/frontend/core/Security.js"
+  ]
+}
